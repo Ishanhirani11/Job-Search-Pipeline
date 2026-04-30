@@ -17,13 +17,7 @@ SEARCH_KEYWORDS = [
     "etl developer",
 ]
 
-LOCATIONS = [
-    "Bangalore India",
-    "Hyderabad India",
-    "Pune India",
-    "Mumbai India",
-    "Chennai India",
-]
+
 
 class LinkedInScraper:
     def __init__(self):
@@ -41,10 +35,9 @@ class LinkedInScraper:
             "/seeMoreJobPostings/search"
         )
 
-    def get_jobs(self, keyword: str, location: str, start: int = 0) -> list:
+    def get_jobs(self, keyword: str, start: int = 0) -> list:
         params = {
             "keywords": keyword,
-            "location": location,
             "start":    start,
             "f_TPR":    "r604800",  # Posted in last 7 days
         }
@@ -120,12 +113,11 @@ class LinkedInScraper:
         total_inserted = 0
 
         for keyword in SEARCH_KEYWORDS:
-            for location in LOCATIONS:
-                for page in range(0, Config.LINKEDIN_PAGES):
-                    start = page * 25
-                    logger.info(f"🔍 Scraping LinkedIn: {keyword} | {location} | page {page+1}")
-                    try:
-                        jobs = self.get_jobs(keyword, location, start)
+            for page in range(0, Config.LINKEDIN_PAGES):
+                start = page * 25
+                logger.info(f"🔍 Scraping LinkedIn: {keyword} | page {page+1}")
+                try:
+                    jobs = self.get_jobs(keyword, start=start)
 
                         for job in jobs:
                             try:

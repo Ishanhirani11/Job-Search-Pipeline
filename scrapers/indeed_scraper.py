@@ -20,13 +20,7 @@ SEARCH_KEYWORDS = [
     "data engineering",
 ]
 
-LOCATIONS = [
-    "Bangalore, India",
-    "Hyderabad, India",
-    "Pune, India",
-    "Mumbai, India",
-    "Chennai, India",
-]
+
 
 class IndeedScraper:
     def __init__(self):
@@ -42,9 +36,9 @@ class IndeedScraper:
         }
         self.base_url = "https://jsearch.p.rapidapi.com/search"
 
-    def get_jobs(self, keyword: str, location: str, page: int = 1) -> list:
+    def get_jobs(self, keyword: str, page: int = 1) -> list:
         params = {
-            "query":        f"{keyword} in {location}",
+            "query":        keyword,
             "page":         str(page),
             "num_pages":    "1",
             "date_posted":  "week",
@@ -123,11 +117,10 @@ class IndeedScraper:
         total_inserted = 0
 
         for keyword in SEARCH_KEYWORDS:
-            for location in LOCATIONS:
-                for page in range(1, Config.INDEED_PAGES + 1):
-                    logger.info(f"🔍 Scraping Indeed API: {keyword} | {location} | page {page}")
-                    try:
-                        jobs = self.get_jobs(keyword, location, page)
+            for page in range(1, Config.INDEED_PAGES + 1):
+                logger.info(f"🔍 Scraping Indeed API: {keyword} | page {page}")
+                try:
+                    jobs = self.get_jobs(keyword, page)
 
                         for job in jobs:
                             try:

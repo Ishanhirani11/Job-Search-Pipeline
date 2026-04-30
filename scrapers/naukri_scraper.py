@@ -23,13 +23,7 @@ SEARCH_KEYWORDS = [
     "etl-developer",
 ]
 
-LOCATIONS = [
-    "bangalore",
-    "hyderabad",
-    "pune",
-    "mumbai",
-    "chennai",
-]
+
 
 class NaukriScraper:
     def __init__(self):
@@ -133,16 +127,15 @@ class NaukriScraper:
         total_inserted = 0
         try:
             for keyword in SEARCH_KEYWORDS:
-                for location in LOCATIONS:
-                    for page in range(1, self.pages_per_location + 1):
-                        if page == 1:
-                            url = f"https://www.naukri.com/{keyword}-jobs-in-{location}"
-                        else:
-                            url = f"https://www.naukri.com/{keyword}-jobs-in-{location}-{page}"
+                for page in range(1, self.pages_per_location + 1):
+                    if page == 1:
+                        url = f"https://www.naukri.com/{keyword}-jobs"
+                    else:
+                        url = f"https://www.naukri.com/{keyword}-jobs-{page}"
 
-                        logger.info(f"🔍 Scraping: {keyword} | {location} | page {page}")
-                        soup = self.get_page_source(url)
-                        jobs = self.parse_jobs(soup)
+                    logger.info(f"🔍 Scraping: {keyword} | page {page}")
+                    soup = self.get_page_source(url)
+                    jobs = self.parse_jobs(soup)
 
                         for job in jobs:
                             try:
